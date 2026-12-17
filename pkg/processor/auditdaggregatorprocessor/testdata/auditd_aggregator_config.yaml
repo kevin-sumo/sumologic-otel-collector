@@ -1,0 +1,20 @@
+receivers:
+  nop:
+
+exporters:
+  nop:
+
+processors:
+  auditd_aggregator:
+    timeout: 5s
+    max_in_flight: 500
+    maintenance_interval: 250ms
+    include_raw_messages: true
+    host_idle_timeout: 15m
+
+service:
+  pipelines:
+    logs:
+      receivers: [nop]
+      processors: [auditd_aggregator]
+      exporters: [nop]

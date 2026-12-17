@@ -1,0 +1,9 @@
+type: auditd_aggregator
+
+status:
+  class: processor
+  stability:
+    development: [logs]
+  distributions: [sumo]
+  codeowners:
+    active: []
